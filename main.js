@@ -160,6 +160,9 @@ nameMap.set("shimizu", "Shimizu-Morioka System");
 nameMap.set("arneodo", "Arneodo-Coullet System");
 nameMap.set("threeScroll", "Three-Scroll Attractor");
 nameMap.set("dequanLi", "Dequan-Li Attractor");
+nameMap.set("rikitake", "Rikitake Dynamo");
+nameMap.set("hindmarshRose", "Hindmarsh-Rose Neuron");
+nameMap.set("rucklidge", "Rucklidge Attractor");
 
 
 const equationMap = new Map();
@@ -183,6 +186,9 @@ equationMap.set("shimizu", "\\[\\begin{align*} \\frac{dx}{dt} &= y\\\\ \\\\ \\fr
 equationMap.set("arneodo", "\\[\\begin{align*} \\frac{dx}{dt} &= y\\\\ \\\\ \\frac{dy}{dt} &= z\\\\ \\\\ \\frac{dz}{dt} &=  -\\alpha x - \\beta y - z + \\lambda x^3\\end{align*}\\]");
 equationMap.set("threeScroll", "\\[\\begin{align*} \\frac{dx}{dt} &= \\alpha(y-x)+ \\delta z\\\\ \\\\ \\frac{dy}{dt} &= \\beta x -xz + \\lambda y\\\\ \\\\ \\frac{dz}{dt} &=  xy-\\sigma z\\end{align*}\\]");
 equationMap.set("dequanLi", "\\[\\begin{align*} \\frac{dx}{dt} &= a(y-x)+cxz\\\\ \\\\ \\frac{dy}{dt} &= ex+fy-xz\\\\ \\\\ \\frac{dz}{dt} &=  bz+xy-dx^2\\end{align*}\\]");
+equationMap.set("rikitake", "\\[\\begin{align*} \\frac{dx}{dt} &= -\\mu x + yz \\\\ \\\\ \\frac{dy}{dt} &= -\\mu y + x(z-a) \\\\ \\\\ \\frac{dz}{dt} &= 1 - xy \\end{align*}\\]");
+equationMap.set("hindmarshRose", "\\[\\begin{align*} \\frac{dx}{dt} &= y - x^3 + 3x^2 - z + I \\\\ \\\\ \\frac{dy}{dt} &= 1 - 5x^2 - y \\\\ \\\\ \\frac{dz}{dt} &= r(4(x+1.6) - z) \\end{align*}\\]");
+equationMap.set("rucklidge", "\\[\\begin{align*} \\frac{dx}{dt} &= -\\kappa x + \\lambda y - yz \\\\ \\\\ \\frac{dy}{dt} &= x \\\\ \\\\ \\frac{dz}{dt} &= -z + y^2 \\end{align*}\\]");
 
 
 
@@ -207,6 +213,9 @@ equationParamMap.set("shimizu", ["\\alpha", "\\beta", "\\lambda"]);
 equationParamMap.set("arneodo", ["\\alpha", "\\beta", "\\lambda"]);
 equationParamMap.set("threeScroll", ["\\alpha", "\\beta", "\\lambda"]);
 equationParamMap.set("dequanLi", ["a", "b", "c"]);
+equationParamMap.set("rikitake", ["\\mu", "a", "0"]);
+equationParamMap.set("hindmarshRose", ["I", "r", "0"]);
+equationParamMap.set("rucklidge", ["\\kappa", "\\lambda", "0"]);
 
  // smooth camera movement
 
@@ -234,7 +243,10 @@ class ThreeDimensionalSystems {
       ["shimizu", (x,y,z) => this.shimizu(x,y,z)],
       ["arneodo", (x,y,z) => this.arneodo(x,y,z)],
       ["threeScroll", (x,y,z) => this.threeScroll(x,y,z)],
-      ["dequanLi", (x,y,z) => this.dequanLi(x,y,z)]
+      ["dequanLi", (x,y,z) => this.dequanLi(x,y,z)],
+      ["rikitake", (x,y,z) => this.rikitake(x,y,z)],
+      ["hindmarshRose", (x,y,z) => this.hindmarshRose(x,y,z)],
+      ["rucklidge", (x,y,z) => this.rucklidge(x,y,z)]
 
     ]);
 
@@ -259,7 +271,10 @@ class ThreeDimensionalSystems {
       ["shimizu", 7],
       ["arneodo", 3],
       ["threeScroll", 0.5],
-      ["dequanLi", 0.15]
+      ["dequanLi", 0.15],
+      ["rikitake", 1],
+      ["hindmarshRose", 5],
+      ["rucklidge", 1]
     ]);
 
     this.initParams = new Map([
@@ -283,7 +298,10 @@ class ThreeDimensionalSystems {
       ["shimizu", [0.75, 0.428, 0]],
       ["arneodo", [5.5, 3.5, 1]],
       ["threeScroll", [40, 40, 20]],
-      ["dequanLi", [40, 1.833, 0.16]]
+      ["dequanLi", [40, 1.833, 0.16]],
+      ["rikitake", [2, 5, 0]],
+      ["hindmarshRose", [3.2, 0.006, 0]],
+      ["rucklidge", [2, 6.7, 0]]
 
     ]);
 
@@ -308,7 +326,10 @@ class ThreeDimensionalSystems {
       ["shimizu", [0.75, 0.428, 0]],
       ["arneodo", [5.5, 3.5, 1]],
       ["threeScroll", [40, 40, 20]],
-      ["dequanLi", [40, 1.833, 0.16]]
+      ["dequanLi", [40, 1.833, 0.16]],
+      ["rikitake", [2, 5, 0]],
+      ["hindmarshRose", [3.2, 0.006, 0]],
+      ["rucklidge", [2, 6.7, 0]]
 
 
     ]);
@@ -334,7 +355,10 @@ class ThreeDimensionalSystems {
       ["shimizu", [[0.18, 1.2], [0.1, 1.8], [0, 0]]],
       ["arneodo", [[1, 6], [2.25, 4], [0.5, 5]]],
       ["threeScroll", [[30, 60], [0, 70], [10, 26]]],
-      ["dequanLi", [[35, 60], [0.25, 3], [0.15, 0.165]]]
+      ["dequanLi", [[35, 60], [0.25, 3], [0.15, 0.165]]],
+      ["rikitake", [[1, 3], [3, 7], [0, 0]]],
+      ["hindmarshRose", [[2.5, 3.5], [0.002, 0.01], [0, 0]]],
+      ["rucklidge", [[1.5, 2.5], [6, 7.5], [0, 0]]]
 
     ]);
 
@@ -359,7 +383,10 @@ class ThreeDimensionalSystems {
       ["shimizu", 1],
       ["arneodo", 0.75],
       ["threeScroll", 0.015],
-      ["dequanLi", 0.01]
+      ["dequanLi", 0.01],
+      ["rikitake", 0.3],
+      ["hindmarshRose", 0.3],
+      ["rucklidge", 0.15]
     ]);
 
     this.initialConditions = new Map([
@@ -383,7 +410,10 @@ class ThreeDimensionalSystems {
       ["shimizu", [[0, 0.4,  0.1], [-0.2, 0.4, 0.1], [-0.2, 0.5, 0.15], [-0.2, 0.52, 0.16], [-0.21, 0.53, 0.16], [-0.2, 0.53, 0.17]]],
       ["arneodo", [[0.5, 0.01, 0.2], [-0.2, 0.4, 0.1], [-0.2, 0.5, 0.15], [-0.2, 0.52, 0.16], [-0.21, 0.53, 0.16], [-0.2, 0.53, 0.17]]],
       ["threeScroll", [[0.5, 0.01, 0.2], [-0.2, 0.4, 0.1], [-0.2, 0.5, 0.15], [-0.2, 0.52, 0.16], [-0.21, 0.53, 0.16], [-0.2, 0.53, 0.17]]],
-      ["dequanLi", [[0.5, 0.01, 0.2], [3, 0.4, 5], [1, 5, 0.15], [6, 5, 0.16], [5, 0.53, 3.6], [-0.2, 0.53, 1.7]]]
+      ["dequanLi", [[0.5, 0.01, 0.2], [3, 0.4, 5], [1, 5, 0.15], [6, 5, 0.16], [5, 0.53, 3.6], [-0.2, 0.53, 1.7]]],
+      ["rikitake", [[1, 1, 1], [1.002, 1.001, 0.999], [0.999, 1.003, 1.002], [1.001, 0.998, 1.003], [0.998, 1.002, 0.997], [1.003, 0.999, 1.001]]],
+      ["hindmarshRose", [[0.5, 0.5, 2], [0.501, 0.5, 2], [0.5, 0.501, 2], [0.5, 0.5, 2.001], [0.499, 0.5, 2], [0.5, 0.499, 2]]],
+      ["rucklidge", [[1, 1, 1], [1.002, 1.001, 0.999], [0.999, 1.003, 1.002], [1.001, 0.998, 1.003], [0.998, 1.002, 0.997], [1.003, 0.999, 1.001]]]
 
     
     ]);
@@ -586,6 +616,34 @@ class ThreeDimensionalSystems {
     return [dx, dy, dz];
   }
 
+  // Two-disc dynamo (Rikitake, 1958): magnetic field reversals
+  rikitake(x, y, z){
+    const [mu, a] = this.params.get("rikitake");
+    const dx = -mu*x + y*z;
+    const dy = -mu*y + x*(z - a);
+    const dz = 1 - x*y;
+    return [dx, dy, dz];
+  }
+
+  // Bursting neuron (Hindmarsh-Rose, 1984): slow-fast dynamics, I and r are tunable
+  hindmarshRose(x, y, z){
+    const [I, r] = this.params.get("hindmarshRose");
+    const a = 1, b = 3, c = 1, d = 5, s = 4, xR = -1.6;
+    const dx = y - a*x**3 + b*x*x - z + I;
+    const dy = c - d*x*x - y;
+    const dz = r*(s*(x - xR) - z);
+    return [dx, dy, dz];
+  }
+
+  // Magnetoconvection model (Rucklidge, 1992)
+  rucklidge(x, y, z){
+    const [kappa, lambda] = this.params.get("rucklidge");
+    const dx = -kappa*x + lambda*y - y*z;
+    const dy = x;
+    const dz = -z + y*y;
+    return [dx, dy, dz];
+  }
+
   eulerStep(x, y, z) {
     const fn = this.options.get(this.choice);
     const scale = this.timeScales.get(this.choice);
@@ -695,6 +753,11 @@ function toggleParams(x,y, divName){
     document.getElementById(divName).style.display = "flex";
   }
 
+}
+
+// Keep small parameters (e.g. r = 0.006) readable in the panel
+function formatParam(v){
+  return (Math.abs(v) < 0.1 && v !== 0) ? v.toFixed(3) : v.toFixed(2);
 }
 
 
@@ -833,9 +896,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const [p1Val, p2Val, p3Val] = system.initParams.get(system.choice);
 
-    param1Value.textContent = p1Val.toFixed(2);
-    param2Value.textContent = p2Val.toFixed(2);
-    param3Value.textContent = p3Val.toFixed(2);
+    param1Value.textContent = formatParam(p1Val);
+    param2Value.textContent = formatParam(p2Val);
+    param3Value.textContent = formatParam(p3Val);
 
     const minMaxArray = system.paramsRange.get(system.choice);
     
@@ -932,9 +995,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const [p1Val, p2Val, p3Val] = system.initParams.get(system.choice);
     system.params.set(system.choice, [p1Val, p2Val, p3Val]);
-    param1Value.textContent = p1Val.toFixed(2);
-    param2Value.textContent = p2Val.toFixed(2);
-    param3Value.textContent = p3Val.toFixed(2);
+    param1Value.textContent = formatParam(p1Val);
+    param2Value.textContent = formatParam(p2Val);
+    param3Value.textContent = formatParam(p3Val);
     param1Slider.value = p1Val;
     param2Slider.value = p2Val;
     param3Slider.value = p3Val;
@@ -1063,6 +1126,13 @@ document.getElementById("recordFramesBtn").addEventListener("click", () => {
   [x4, y4, z4] = system.initialConditions.get(system.choice)[3];
   [x5, y5, z5] = system.initialConditions.get(system.choice)[4];
   [x6, y6, z6] = system.initialConditions.get(system.choice)[5];
+
+  // Deep-link: ?system=rikitake (or any nameMap key) preselects a system
+  const requestedSystem = new URLSearchParams(location.search).get("system");
+  if (requestedSystem && system.options.has(requestedSystem)) {
+    systemSelect.value = requestedSystem;
+    systemSelect.dispatchEvent(new Event("change"));
+  }
 
   animate();
 });
